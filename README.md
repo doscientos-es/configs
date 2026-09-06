@@ -28,7 +28,7 @@ do not lower a shared rule to silence one application.
 ## Formatting
 
 Use `@doscientos/configs/oxfmt` as the shared Oxfmt policy. It enforces a
-deterministic import order, 100-column line width, semicolons, single quotes and
+deterministic import order, 100-column line width, no semicolons, single quotes and
 Tailwind utility ordering while excluding generated artifacts.
 
 ## Structure and naming
@@ -58,9 +58,32 @@ isolated modules and consistent casing. Domain packages with fully migrated
 optional values should extend `@doscientos/configs/tsconfig/strict` to add
 exact optional properties and unchecked-index protection.
 
+## Quality and lightweight Git hooks
+
+Use `pnpm quality` in CI and before finishing a task. It checks formatting, lint
+and tests (this JS/config package has no TypeScript build). `pnpm quality:quick`
+only runs formatting checks and lint; it is the pre-commit command, not a replacement
+for the full gate. Builds and integration/browser tests stay outside pre-commit.
+
+This package includes the reviewed `.githooks/` recipe. Consumers can copy that
+directory into their repository, define the same `quality:quick` script and
+`hooks:install` as `node .githooks/install.mjs`, then review and version the files.
+There is no dependency on Husky and no install-time side effect in consumer repos.
+
+Run `pnpm hooks:install` once per clone **after reviewing the hooks**. The installer
+refuses nested/uninitialized repositories and existing custom hooks; it never changes
+global Git configuration. The hook checks the whole working tree without fixing,
+stashing or staging files. Unstaged errors can therefore block a partial commit;
+CI must still validate the committed content. Node and pnpm must be on the Git GUI PATH.
+
+No automatic `prepare`, no heavy pre-push hook. If checks routinely take more than a
+few seconds, measure before adopting lint-staged; do not build a custom stash manager.
+Full policy: [quality gates](https://github.com/doscientos-es/skills/blob/main/skills/operational-react-supabase/references/quality-gates.md).
+
 ## Publishing
 
-Run `npm pack --dry-run` and `npm run check` before publishing. The package is
+Run `pnpm release:check` before publishing; it includes `pnpm quality` and a dry-run
+package check. The package is
 configured for public scoped publication with the MIT license.
 
 Every regular commit to `main` publishes the next patch version and creates its
