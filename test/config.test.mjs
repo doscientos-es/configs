@@ -61,8 +61,10 @@ test('structure checker supports TanStack file-based route adapters explicitly',
 
   try {
     mkdirSync(join(sourceRoot, 'routes'), { recursive: true })
+    mkdirSync(join(sourceRoot, 'demos'), { recursive: true })
     mkdirSync(join(sourceRoot, 'features', 'crm', 'ui'), { recursive: true })
     writeFileSync(join(sourceRoot, 'routeTree.gen.ts'), 'export {}')
+    writeFileSync(join(sourceRoot, 'demos', 'crm.ts'), 'export {}')
     writeFileSync(join(sourceRoot, 'routes', '__root.tsx'), 'export {}')
     writeFileSync(join(sourceRoot, 'routes', 'contactos.$id.tsx'), 'export {}')
     writeFileSync(join(sourceRoot, 'features', 'crm', 'ui', 'crm-page.tsx'), 'export {}')

@@ -35,7 +35,8 @@ Tailwind utility ordering while excluding generated artifacts.
 
 Run `doscientos-structure --root src`. The checker enforces:
 
-- top-level source areas: `app`, `features`, `pages`, `shared`;
+- top-level source areas: `app`, `demos`, `features`, `pages`, `shared` (and `routes`
+  with `--tanstack-router`); `demos` is for deterministic fixtures, never production data;
 - kebab-case directories and source files;
 - `*.test.*`, `*.spec.*` and `*.stories.*` suffixes;
 - only `App.tsx`, `main.tsx` and `vite-env.d.ts` as source-root file exceptions.

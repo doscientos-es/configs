@@ -19,6 +19,7 @@ const ignoredDirectories = new Set([
 ])
 const defaultTopLevel = new Set([
   'app',
+  'demos',
   'features',
   'pages',
   'shared',
