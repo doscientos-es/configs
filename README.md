@@ -5,7 +5,8 @@ Fast, strict, framework-aware engineering standards for Doscientos projects.
 ## Installation
 
 Install only the peers required by the selected profile. Oxlint and Oxfmt run
-natively; no JavaScript ESLint plugins are required.
+natively. The Doscientos UI profiles additionally install and register
+`@shadcn/lint` through the published `@doscientos/configs` dependency.
 
 ## Oxlint profiles
 
@@ -18,12 +19,33 @@ natively; no JavaScript ESLint plugins are required.
 - `@doscientos/configs/oxlint/react`: React libraries and generic browser apps.
 - `@doscientos/configs/oxlint/react-vite`: React/Vite with Fast Refresh rules.
 - `@doscientos/configs/oxlint/react-next`: React/Next with non-blocking Next guidance.
+- `@doscientos/configs/oxlint/react-doscientos-ui`: React plus the Doscientos UI policy.
+- `@doscientos/configs/oxlint/react-vite-doscientos-ui`: React/Vite plus the Doscientos UI policy.
+- `@doscientos/configs/oxlint/react-next-doscientos-ui`: React/Next plus the Doscientos UI policy.
 - `@doscientos/configs/oxlint/astro`: Astro plus TypeScript rules.
 - `@doscientos/configs/oxlint/node`: server and script profile; permits logging.
 - `@doscientos/configs/architecture`: feature-layer import boundaries.
 
 Compose profiles in `oxlint.config.ts`. Keep exceptions local and documented;
 do not lower a shared rule to silence one application.
+
+### Doscientos UI applications
+
+Use the framework-specific Doscientos UI profile when an application consumes
+`@doscientos/ui`:
+
+```ts
+import { reactViteDoscientosUiConfig } from '@doscientos/configs/oxlint/react-vite-doscientos-ui'
+
+export default reactViteDoscientosUiConfig
+```
+
+The profile recognizes components imported from `@doscientos/ui` and warns
+about raw colors, arbitrary appearance values, and component restyling. Layout
+classes remain allowed by default. It also warns when an application uses
+native `button`, `input`, `textarea`, or `select` elements instead of the
+corresponding package component. Use the generic or Next profile for those
+frameworks.
 
 ## Formatting
 

@@ -48,6 +48,18 @@
       "types": "./react-vite.d.ts",
       "import": "./react-vite.js"
     },
+    "./oxlint/doscientos-ui": {
+      "types": "./doscientos-ui.d.ts",
+      "import": "./doscientos-ui.js"
+    },
+    "./oxlint/react-doscientos-ui": {
+      "types": "./react-doscientos-ui.d.ts",
+      "import": "./react-doscientos-ui.js"
+    },
+    "./oxlint/react-vite-doscientos-ui": {
+      "types": "./react-vite-doscientos-ui.d.ts",
+      "import": "./react-vite-doscientos-ui.js"
+    },
     "./oxlint/react": {
       "types": "./react.d.ts",
       "import": "./react.js"
@@ -55,6 +67,10 @@
     "./oxlint/react-next": {
       "types": "./react-next.d.ts",
       "import": "./react-next.js"
+    },
+    "./oxlint/react-next-doscientos-ui": {
+      "types": "./react-next-doscientos-ui.d.ts",
+      "import": "./react-next-doscientos-ui.js"
     },
     "./oxlint/typescript": {
       "types": "./typescript.d.ts",
@@ -91,13 +107,16 @@
     "hooks:install": "node .githooks/install.mjs",
     "test": "pnpm check"
   },
+  "dependencies": {
+    "@shadcn/lint": "^0.2.0"
+  },
   "devDependencies": {
     "oxfmt": "^0.65.0",
     "oxlint": "^1.75.0",
     "oxlint-tsgolint": "^7.0.2001"
   },
   "peerDependencies": {
-    "oxlint": ">=1.75.0 <2",
+    "oxlint": ">=1.80.0 <2",
     "oxlint-tsgolint": ">=7.0.2001",
     "vitest": ">=4.0.0 <5"
   },
