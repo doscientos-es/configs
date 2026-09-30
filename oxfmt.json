@@ -15,7 +15,12 @@
   "semi": false,
   "singleQuote": true,
   "sortImports": true,
-  "sortTailwindcss": true,
+  "sortTailwindcss": {
+    "functions": [
+      "cn",
+      "clsx"
+    ]
+  },
   "tabWidth": 2,
   "trailingComma": "all",
   "useTabs": false
