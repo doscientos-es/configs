@@ -7,7 +7,7 @@ import test from 'node:test'
 
 import { astroConfig } from '../astro.js'
 import { baseConfig } from '../base.js'
-import { doscientosUiConfig } from '../doscientos-ui.js'
+import { doscientosUiConfig, doscientosUiStrictConfig } from '../doscientos-ui.js'
 import { createFeatureLayersConfig } from '../feature-layers.js'
 import { reactDoscientosUiConfig } from '../react-doscientos-ui.js'
 import { reactNextDoscientosUiConfig } from '../react-next-doscientos-ui.js'
@@ -55,6 +55,17 @@ test('Doscientos UI profiles register design-system and native-element guidance'
   assert.equal(reactDoscientosUiConfig.extends[0], reactConfig)
   assert.equal(reactViteDoscientosUiConfig.extends[0], reactViteConfig)
   assert.equal(reactNextDoscientosUiConfig.extends[0], reactNextConfig)
+})
+
+test('Doscientos UI strict profile fails on raw colors and native controls only', () => {
+  assert.equal(doscientosUiStrictConfig.rules['shadcn/no-raw-colors'], 'error')
+  assert.equal(doscientosUiStrictConfig.rules['react/forbid-elements'][0], 'error')
+  assert.equal(doscientosUiStrictConfig.rules['shadcn/no-restyle'][0], 'warn')
+  assert.equal(doscientosUiStrictConfig.rules['shadcn/no-arbitrary-values'][0], 'warn')
+  assert.deepEqual(
+    doscientosUiStrictConfig.rules['react/forbid-elements'][1],
+    doscientosUiConfig.rules['react/forbid-elements'][1],
+  )
 })
 
 test('Vitest factory provides strict and overrideable coverage thresholds', () => {

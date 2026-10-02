@@ -47,6 +47,18 @@ native `button`, `input`, `textarea`, or `select` elements instead of the
 corresponding package component. Use the generic or Next profile for those
 frameworks.
 
+For a strict policy, compose the framework profile with
+`doscientosUiStrictConfig` (or `createDoscientosUiConfig({ strict: true })`)
+from `@doscientos/configs/oxlint/doscientos-ui`. Raw colors and native form
+controls then fail the lint; restyling and arbitrary values stay warnings.
+
+```ts
+import { reactNextConfig } from '@doscientos/configs/oxlint/react-next'
+import { doscientosUiStrictConfig } from '@doscientos/configs/oxlint/doscientos-ui'
+
+export default { extends: [reactNextConfig, doscientosUiStrictConfig] }
+```
+
 ## Formatting
 
 Use `@doscientos/configs/oxfmt` as the shared Oxfmt policy. It enforces a
