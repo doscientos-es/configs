@@ -64,7 +64,8 @@ function inspect(directory) {
       continue
     }
 
-    const isTanstackRoute = usesTanstackRouter && relative(root, directory).split(sep)[0] === 'routes'
+    const isTanstackRoute =
+      usesTanstackRouter && relative(root, directory).split(sep)[0] === 'routes'
     if (!isTanstackRoute && !isConventionalFile(entry)) {
       failures.push(`${displayPath}: file names must use kebab-case and standard suffixes`)
     }

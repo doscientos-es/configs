@@ -23,7 +23,10 @@ function fixture(t, initialize = true) {
   mkdirSync(emptyTemplate)
   if (initialize) assert.equal(git('init', '--quiet', `--template=${emptyTemplate}`).status, 0)
   cpSync(preset, join(root, '.githooks'), { recursive: true })
-  writeFileSync(join(root, 'package.json'), JSON.stringify({ scripts: { 'quality:quick': 'test' } }))
+  writeFileSync(
+    join(root, 'package.json'),
+    JSON.stringify({ scripts: { 'quality:quick': 'test' } }),
+  )
   const install = () => run(process.execPath, [join(root, '.githooks', 'install.mjs')])
   return { root, env, run, git, install }
 }
@@ -89,7 +92,10 @@ test('installer in a nested package cannot change the parent repository', (t) =>
   const { root, run, git } = fixture(t)
   const nested = join(root, 'nested-package')
   cpSync(join(root, '.githooks'), join(nested, '.githooks'), { recursive: true })
-  writeFileSync(join(nested, 'package.json'), JSON.stringify({ scripts: { 'quality:quick': 'test' } }))
+  writeFileSync(
+    join(nested, 'package.json'),
+    JSON.stringify({ scripts: { 'quality:quick': 'test' } }),
+  )
   assert.equal(run(process.execPath, [join(nested, '.githooks', 'install.mjs')]).status, 1)
   assert.equal(git('config', '--local', '--get', 'core.hooksPath').status, 1)
 })
@@ -101,5 +107,8 @@ test('package quality scripts and published hook recipe stay connected', () => {
   assert.equal(scripts['quality:quick'], 'pnpm format:check && pnpm lint')
   assert.equal(scripts.quality, 'pnpm format:check && pnpm lint && pnpm test')
   assert.match(scripts['release:check'], /^pnpm quality && /)
-  assert.doesNotMatch(readFileSync(join(preset, 'pre-commit'), 'utf8'), /\r|--fix|--write|stash|git add/)
+  assert.doesNotMatch(
+    readFileSync(join(preset, 'pre-commit'), 'utf8'),
+    /\r|--fix|--write|stash|git add/,
+  )
 })

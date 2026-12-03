@@ -16,10 +16,7 @@
   "singleQuote": true,
   "sortImports": true,
   "sortTailwindcss": {
-    "functions": [
-      "cn",
-      "clsx"
-    ]
+    "functions": ["cn", "clsx"]
   },
   "tabWidth": 2,
   "trailingComma": "all",
