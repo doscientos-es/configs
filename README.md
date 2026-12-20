@@ -118,8 +118,7 @@ Full policy: [quality gates](https://github.com/doscientos-es/skills/blob/main/s
 ## Publishing
 
 Run `pnpm release:check` before publishing; it includes `pnpm quality` and a dry-run
-package check. The package is
-configured for public scoped publication under the DAL license (see below).
+package check. The package is configured for public scoped publication.
 
 Every regular commit to `main` publishes the next patch version and creates its
 tag automatically. To publish a minor or major, edit the `version` in
@@ -129,6 +128,7 @@ continues patch releases from it. Configure npm Trusted Publishing for
 `.github/workflows/publish.yml`, and GitHub environment `npm-production`; no
 registry token is stored in the repository.
 
-## Licencia y crédito
+## Licencia
 
-Licencia propia [DAL v1.0](./LICENSE): uso gratuito, también comercial, instalando el paquete desde npm sin modificarlo, a cambio de dar crédito visible a Doscientos (por ejemplo: «Built with @doscientos/configs by Doscientos — https://doscientos.es»). No se permite modificar, redistribuir ni ofrecer el paquete como servicio. Las versiones publicadas antes bajo MIT siguen siendo MIT.
+[Software propietario](./LICENSE). Que el código sea público no concede permiso
+para usarlo. Solicita autorización previa por escrito a [dev@doscientos.es](mailto:dev@doscientos.es).
